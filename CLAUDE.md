@@ -42,8 +42,4 @@ Conventions:
 4) Keep changes small and commit with a clear message.
 
 ## Git
-This folder is its own git repo. Work from:
-
-```bash
-cd /Users/mengto/clawd/@MengTo/Skills
-```
+Work from the repository root (the folder containing this file). Use a feature branch and open a pull request; do not commit directly to `main` unless explicitly asked.

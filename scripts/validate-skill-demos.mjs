@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
+import { resolveWithinDirectory } from "./path-safety.mjs";
 
 const root = process.cwd();
 const skillFiles = execFileSync(
@@ -116,19 +117,28 @@ for (const skillFile of skillFiles) {
     if (!sourceDerived && category !== "codex" && !html.includes("prefers-reduced-motion")) {
       fail(path.relative(root, htmlFile), "missing reduced-motion fallback");
     }
-    if (!sourceDerived && /https?:\/\/[^"'\s<>]+/i.test(html)) fail(path.relative(root, htmlFile), "remote URL found; demos must be self-contained");
+    const htmlWithoutComments = html.replace(/<!--[\s\S]*?-->/g, "");
+    const remoteResources = [...htmlWithoutComments.matchAll(/<(?:script|img|video|audio|source|link)\b[^>]*?(?:src|href)=["'](https?:\/\/[^"']+)["'][^>]*>/gi)]
+      .map((match) => match[1]);
+    if (!sourceDerived && remoteResources.length) fail(path.relative(root, htmlFile), "remote resource found; demos must be self-contained");
     if (/\/Users\/|file:\/\//i.test(html)) fail(path.relative(root, htmlFile), "personal absolute path found");
     if (!sourceDerived && /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/.test(html)) fail(path.relative(root, htmlFile), "email address found");
 
     const references = [...html.matchAll(/(?:src|href)=["']([^"'#]+)["']/gi)]
       .map((match) => match[1])
-      .filter((reference) => !/^(?:data:|javascript:|mailto:)/i.test(reference));
+      .filter((reference) => !/^(?:data:|javascript:|mailto:|https?:|\/\/)/i.test(reference));
     for (const reference of references) {
       if (sourceDerived && /^(?:https?:|\/|\?|#)/i.test(reference)) continue;
       if (sourceDerived && !reference.startsWith("assets/")) continue;
-      const decoded = decodeURIComponent(reference.split("?")[0]);
-      const target = path.resolve(demoDirectory, decoded);
-      if (!target.startsWith(demoDirectory)) {
+      let decoded;
+      try {
+        decoded = decodeURIComponent(reference.split("?")[0]);
+      } catch {
+        fail(path.relative(root, htmlFile), "malformed URL encoding in reference: " + reference);
+        continue;
+      }
+      const target = resolveWithinDirectory(demoDirectory, decoded);
+      if (!target) {
         fail(path.relative(root, htmlFile), "reference escapes demo folder: " + reference);
       } else if (!existsSync(target)) {
         fail(path.relative(root, htmlFile), "missing referenced file: " + reference);

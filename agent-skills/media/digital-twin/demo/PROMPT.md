@@ -6,6 +6,10 @@
 Use $digital-twin to build my digital twin from my own recordings in ~/Videos: pick a lean reference set and held-out judge frames, write my identity block, make 3 Seedream 5 Pro stills in my real room with only the camera changing, measure and audit them, clone my voice and score it to 9/10, then make one Seedance 2.5 draft per picked still. Price every step first.
 ```
 
+## Recreate the demo
+
+Recreate the documented digital-twin workflow as an editorial, responsive case study. Preserve the before-and-after evidence, media controls, workflow steps, consent guidance, and cost transparency. Use only local assets and retain accessible labels and reduced-motion support.
+
 ## Just one part
 
 ```text

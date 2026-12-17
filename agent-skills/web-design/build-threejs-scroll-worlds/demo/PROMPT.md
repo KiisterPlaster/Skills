@@ -6,6 +6,10 @@
 Use $build-threejs-scroll-worlds to turn this experience into one detailed persistent Three.js world with camera waypoints, textured landmarks, local interactions, and synchronized story chapters controlled by native scroll.
 ```
 
+## Recreate the demo
+
+Use `$build-threejs-scroll-worlds` to create an original, scroll-led 3D world with a persistent renderer, a small number of authored camera chapters, and a clear visual story. Keep the scene performant, accessible, and usable when motion is reduced.
+
 ## Recreate the Kage demo
 
 Use `$build-threejs-scroll-worlds` to build **Kage — Hidden Realms of Kyoto** as a focused multi-scene scroll-world demo. Treat this `index.html` and its bundled Kage assets as the exact visual, motion, responsive, accessibility, and performance reference.
