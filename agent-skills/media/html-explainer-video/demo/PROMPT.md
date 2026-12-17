@@ -24,6 +24,14 @@ Use $html-explainer-video to explain [the idea], in [a warm editorial look: a se
 Use $html-explainer-video to explain [the feature], with me on camera. Set it up so I only have to press Record: a scratch voice, two parts of about 30 s, layouts by keyframes, the script as my teleprompter.
 ```
 
+## Recreate the demo
+
+Recreate the live film player with configurable look, aspect ratio, camera, captions, a shared timeline, and an accessible reduced-motion still state. Keep the renderer deterministic and resize the film without cropping it.
+
+## Remix prompt
+
+Adapt the film to a new product and visual identity. Keep its single timeline as the source of truth, preserve captions, and make every scene understandable without camera movement.
+
 ## Recreate this film
 
 ```text

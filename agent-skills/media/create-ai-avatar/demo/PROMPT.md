@@ -2,6 +2,14 @@
 
 The demo is four presenters, each made from one portrait, talking on Avatar V, and one of them on all three engines with the mouths side by side. These prompts make your own.
 
+## Minimal prompt
+
+Use `$create-ai-avatar` to make a photo avatar from my portrait, then render one short line in my chosen voice. Show the result with a clear play control.
+
+## Recreate the demo
+
+Recreate the four-presenter comparison with engine selection, synchronized mouth-sheet feedback, video playback, and visible pricing. Preserve the existing four-presenter layout and provide a clear, keyboard-accessible sound control.
+
 ## Make yours
 
 > Use $create-ai-avatar to make my digital twin from the eye-contact takes of my last video. Say the price first. Then render "Hey, it's me. This is my digital twin, trained on my own takes, and speaking in my own ElevenLabs voice. Pretty wild, right?" in my voice on Avatar V, IV and III, and show me the mouths beside my real footage.
@@ -13,6 +21,10 @@ The demo is four presenters, each made from one portrait, talking on Avatar V, a
 ## A photo instead of footage
 
 > Use $create-ai-avatar to make this portrait a photo avatar and have it say this line in my ElevenLabs voice on Avatar V. No twin: just the photo and the audio.
+
+## Remix prompt
+
+Create a new comparison page for my own presenters and engines. Keep the selection state, synchronized mouth-sheet feedback, accessible playback controls, and transparent per-engine pricing.
 
 ## Remix the page
 

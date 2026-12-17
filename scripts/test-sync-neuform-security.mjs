@@ -7,6 +7,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 
+import { resolveWithinDirectory } from "./path-safety.mjs";
 import {
   assertSafeRemoteUrl,
   buildSandboxedDemo,
@@ -19,6 +20,12 @@ import {
 } from "./sync-neuform-skill-demos.mjs";
 
 const allowedHosts = new Set(["images.unsplash.com", "localhost"]);
+
+const demoRoot = path.resolve("agent-skills/example/demo");
+assert.equal(resolveWithinDirectory(demoRoot, "index.html"), path.join(demoRoot, "index.html"));
+assert.equal(resolveWithinDirectory(demoRoot, "../demo-private/secret.txt"), null);
+assert.equal(resolveWithinDirectory(demoRoot, decodeURIComponent("%2e%2e/demo-private/secret.txt")), null);
+assert.equal(resolveWithinDirectory(demoRoot, "/tmp/outside.txt"), null);
 
 assert.equal(isBlockedIp("127.0.0.1"), true);
 assert.equal(isBlockedIp("169.254.169.254"), true);
